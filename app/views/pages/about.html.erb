@@ -1,0 +1,215 @@
+<% content_for :title, "About — WealthFlow" %>
+
+<div class="max-w-5xl mx-auto space-y-8 pb-4" data-controller="motion">
+  <!-- Hero Intro -->
+  <div data-motion-item class="pb-2">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">About</p>
+    <h1 class="mt-2 text-3xl sm:text-4xl font-bold leading-tight tracking-tight text-white">
+      One private cockpit for everything you own, owe, and plan for.
+    </h1>
+    <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
+      WealthFlow is a personal portfolio, retirement, and Indian tax cockpit. Bring your mutual funds, fixed deposits, PPF &amp; EPF vaults, insurance policies, home loan, banking, and ITR planning into one private workspace — without spreadsheets scattered across tabs or third-party trackers reading your inbox.
+    </p>
+  </div>
+
+  <!-- Why It Exists -->
+  <section data-motion-item class="glass-card rounded-3xl p-6 sm:p-8">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">Why it exists</p>
+    <div class="mt-4 space-y-4 text-sm sm:text-base leading-relaxed text-slate-300">
+      <p>
+        Most personal finance setups splinter across five bank portals, a broker app, an EPFO passbook, a stack of PDF policy schedules, and an outdated spreadsheet that only gets opened in March before tax filing. You never lack data — you lack a single clear picture.
+      </p>
+      <p>
+        WealthFlow removes the middle of that. Your holdings live in one isolated, per-user vault with Indian financial math built in — post-tax FD yields at your actual slab, mutual fund stock overlap, PPF ₹1.5L FY headroom, home loan prepayment trajectories, and side-by-side New vs Old Regime ITR estimates.
+      </p>
+      <p>
+        No ad-driven nudges, no unsolicited loan offers, and no mandatory bank-account scraping. Everything stays yours — exportable as CSV, Excel, or a full JSON backup snapshot whenever you want.
+      </p>
+    </div>
+  </section>
+
+  <!-- The Shape of It -->
+  <section class="space-y-5">
+    <div data-motion-item>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">The shape of it</p>
+      <h2 class="mt-1 text-lg sm:text-xl font-bold text-white">How WealthFlow works</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div data-motion-item class="glass-card rounded-2xl p-5 sm:p-6">
+        <p class="font-semibold text-white">Private by default</p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">
+          Every portfolio lives in its own isolated user vault, protected with an optional security PIN lock and one-click ₹ Stealth Mask for viewing numbers in public.
+        </p>
+      </div>
+      <div data-motion-item class="glass-card rounded-2xl p-5 sm:p-6">
+        <p class="font-semibold text-white">Built for Indian finance</p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">
+          From AMFI live NAV sync and stock overlap matrices to post-tax FD/RD yields, PPF ₹1.5L tracking, EPF passbooks, and FY 2025-26 115BAC tax comparisons.
+        </p>
+      </div>
+      <div data-motion-item class="glass-card rounded-2xl p-5 sm:p-6">
+        <p class="font-semibold text-white">One cockpit, every module</p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">
+          Overview, Mutual Funds, Fixed Income, PPF &amp; EPF, Insurance, Home Loan, Banking &amp; Cards, and Tax Planner sit side by side with instant global search.
+        </p>
+      </div>
+      <div data-motion-item class="glass-card rounded-2xl p-5 sm:p-6">
+        <p class="font-semibold text-white">Always portable</p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">
+          Export your complete portfolio to CSV, Excel, or a restorable JSON backup snapshot in one click — your financial history never gets locked in.
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-3 pt-1">
+      <% if user_signed_in? %>
+        <%= link_to "Open Dashboard", root_path, class: "wf-cta-solid inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-colors" %>
+        <%= link_to "Explore Tax Planner", tax_calculator_path, class: "inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition-colors" %>
+      <% else %>
+        <%= link_to "Create Account", new_user_registration_path, class: "wf-cta-solid inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-colors" %>
+        <%= link_to "Sign In", new_user_session_path, class: "inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition-colors" %>
+      <% end %>
+    </div>
+  </section>
+
+  <!-- Who Built It -->
+  <section data-motion-item class="glass-card rounded-3xl p-6 sm:p-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+      <div class="shrink-0">
+        <div class="wf-brand-icon w-16 h-16 text-2xl font-semibold text-white shrink-0 rounded-full bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/25 transition-transform duration-300 hover:-rotate-3 hover:scale-105">
+          <span>S</span>
+        </div>
+      </div>
+
+      <div class="min-w-0">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">Who built it</p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-white">Sayan Sinha</h2>
+        <p class="mt-1 text-xs uppercase tracking-[0.18em] text-slate-400">
+          Software engineer &middot; Kolkata, India
+        </p>
+
+        <div class="mt-5 space-y-4 text-sm sm:text-base leading-relaxed text-slate-300">
+          <p>
+            I'm a software engineer, and a properly passionate one. 6+ years in,
+            I still care about the same thing I did on day one: building things that are
+            quick, sturdy, and clean enough that whoever opens the file next doesn't groan.
+          </p>
+          <p>
+            I've led teams through the unglamorous parts of shipping, and I've worked
+            shoulder-to-shoulder with hardware and firmware people to get IoT products
+            out of the door. That seam — where software finally has to meet something
+            physical — is where I've learned the most.
+          </p>
+          <p>
+            Somewhere along the way I picked up the Scrum Master seat too, less by plan
+            than by necessity — someone had to keep a team honest about scope and sane
+            about pace, and it turned out to suit me. I'd rather spend an afternoon
+            unblocking a teammate than spend it polishing something alone, and most of
+            what I know about shipping well I learned from watching a team get stuck and
+            figuring out why.
+          </p>
+          <p>
+            Lately that same restlessness has pointed at AI — not as a shortcut around
+            writing code, but as another tool worth actually understanding, the way Rails
+            or Kafka once were. I'm still mostly learning this one in public: trying
+            things, getting a fair share of them wrong, and writing down what's left once
+            the dust settles.
+          </p>
+          <p>
+            WealthFlow came out of wanting a personal finance cockpit that actually fits how
+            money works in India — without fighting clunky spreadsheets or handing
+            credentials to ad-heavy aggregators. I use it myself, and it's open to anyone
+            who wants the same thing: one private vault to track investments, deposits,
+            insurance, loans, and taxes with clarity.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick-Stat Cards Row -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div data-motion-item class="glass-card rounded-2xl p-5">
+      <p class="text-xs font-medium text-slate-400">Experience</p>
+      <p class="mt-2 text-2xl font-bold text-white">6+ years</p>
+    </div>
+    <div data-motion-item class="glass-card rounded-2xl p-5">
+      <p class="text-xs font-medium text-slate-400">Works on</p>
+      <p class="mt-2 text-2xl font-bold text-white">Web &amp; IoT</p>
+    </div>
+    <div data-motion-item class="glass-card rounded-2xl p-5">
+      <p class="text-xs font-medium text-slate-400">Based in</p>
+      <p class="mt-2 text-2xl font-bold text-white">Kolkata, India</p>
+    </div>
+  </div>
+
+  <!-- Experience / Where I've Worked -->
+  <section class="space-y-5">
+    <div data-motion-item>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">Experience</p>
+      <h2 class="mt-1 text-lg sm:text-xl font-bold text-white">Where I've worked</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div data-motion-item class="glass-card rounded-2xl p-5">
+        <p class="font-semibold text-white">Rently</p>
+      </div>
+      <div data-motion-item class="glass-card rounded-2xl p-5">
+        <p class="font-semibold text-white">Bit Canny Technologies</p>
+      </div>
+      <div data-motion-item class="glass-card rounded-2xl p-5">
+        <p class="font-semibold text-white">Kreeti Technologies</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Let's Connect / Say Hello -->
+  <section data-motion-item class="glass-card rounded-3xl p-6 sm:p-8">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">Let's connect</p>
+    <h2 class="mt-1 text-lg sm:text-xl font-bold text-white">Say hello</h2>
+    <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
+      If something here struck a chord — or you think WealthFlow is missing something
+      obvious — I'd genuinely like to hear about it. Find me wherever you already are.
+    </p>
+
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a
+        href="https://www.linkedin.com/in/sayan-sinha-2363a4184/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+        title="LinkedIn"
+        class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-900/90 border border-slate-700/80 text-slate-200 hover:text-white hover:border-indigo-500/60 hover:bg-indigo-500/15 hover:-translate-y-0.5 hover:rotate-6 active:scale-90 transition-all duration-300"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+      </a>
+      <a
+        href="https://github.com/Sayan2504"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+        title="GitHub"
+        class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-900/90 border border-slate-700/80 text-slate-200 hover:text-white hover:border-indigo-500/60 hover:bg-indigo-500/15 hover:-translate-y-0.5 hover:rotate-6 active:scale-90 transition-all duration-300"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+      </a>
+      <a
+        href="https://x.com/sayan_msdian7"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="X"
+        title="X"
+        class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-900/90 border border-slate-700/80 text-slate-200 hover:text-white hover:border-indigo-500/60 hover:bg-indigo-500/15 hover:-translate-y-0.5 hover:rotate-6 active:scale-90 transition-all duration-300"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+</div>

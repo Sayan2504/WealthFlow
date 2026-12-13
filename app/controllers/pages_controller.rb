@@ -2,7 +2,8 @@
 
 class PagesController < ApplicationController
   helper WealthflowHelper
-  before_action :load_portfolio
+  skip_before_action :enforce_user_authentication!, only: :about
+  before_action :load_portfolio, unless: -> { action_name == "about" && !user_signed_in? }
 
   def dashboard
     @active_nav = "dashboard"
@@ -118,6 +119,10 @@ class PagesController < ApplicationController
     @tax_profile = @tax_calc[:profile]
     @new_regime = @tax_calc[:newRegime]
     @old_regime = @tax_calc[:oldRegime]
+  end
+
+  def about
+    @active_nav = "about"
   end
 
   private

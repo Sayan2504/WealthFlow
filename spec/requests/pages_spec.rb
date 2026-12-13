@@ -110,4 +110,26 @@ RSpec.describe "Pages", type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("Consolidated Net Worth")
   end
+
+  it "renders About (/about) when signed in with author bio and social links" do
+    get "/about"
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("Who built it")
+    expect(response.body).to include("Sayan Sinha")
+    expect(response.body).to include("Rently")
+    expect(response.body).to include("Bit Canny Technologies")
+    expect(response.body).to include("Kreeti Technologies")
+    expect(response.body).to include("https://www.linkedin.com/in/sayan-sinha-2363a4184/")
+    expect(response.body).to include("https://github.com/Sayan2504")
+    expect(response.body).to include("https://x.com/sayan_msdian7")
+  end
+
+  it "renders About (/about) when signed out without redirecting to sign in" do
+    sign_out @user
+
+    get "/about"
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("Sayan Sinha")
+    expect(response.body).to include("Create Account")
+  end
 end

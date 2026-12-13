@@ -65,7 +65,8 @@
         { path: insurance_path, label: "Insurance", badge: "Cover" },
         { path: home_loan_path, label: "Home Loan", badge: "EMI" },
         { path: banking_path, label: "Banking & Cards", badge: "Liquid" },
-        { path: tax_calculator_path, label: "Tax Planner", badge: "ITR" }
+        { path: tax_calculator_path, label: "Tax Planner", badge: "ITR" },
+        { path: about_path, label: "About", badge: "Author" }
       ]
       active_item = nav_items.find { |n| n[:path] == "/" ? request.path == "/" : request.path.start_with?(n[:path]) }
       active_page_label = active_item ? active_item[:label] : (devise_controller? ? "Account Security" : "Portfolio Workspace")
@@ -118,7 +119,7 @@
 
           <footer class="border-t border-slate-800/70 bg-slate-950/60 mt-auto">
             <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-              <div>WealthFlow • Personal Portfolio, Retirement &amp; Tax Cockpit</div>
+              <div>WealthFlow • Personal Portfolio, Retirement &amp; Tax Cockpit • <%= link_to "About", about_path, class: "text-slate-400 hover:text-indigo-300 transition-colors" %></div>
               <div>Last Synced: <span class="text-slate-400 font-mono"><%= format_date_dmy(@data&.dig(:user, :last_updated), Date.current.strftime("%d/%m/%Y")) %></span></div>
             </div>
           </footer>
@@ -158,6 +159,7 @@
               </div>
 
               <div class="flex items-center gap-2">
+                <%= link_to "About", about_path, class: "px-3.5 py-1.5 rounded-xl text-xs font-medium #{request.path == about_path ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/40' : 'text-slate-300 hover:text-white hover:bg-slate-800'} transition-colors" %>
                 <%= link_to "Sign In", new_user_session_path, class: "px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 transition-colors" %>
                 <%= link_to "Create Account", new_user_registration_path, class: "wf-cta-solid px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors" %>
               </div>
@@ -171,8 +173,8 @@
 
         <footer class="border-t border-slate-800/70 py-5 mt-auto">
           <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-            <span>WealthFlow • Private Personal Finance &amp; Wealth Management</span>
-            <span>Per-User Isolated Portfolio Vaults</span>
+            <span>WealthFlow • Private Personal Finance &amp; Wealth Management • <%= link_to "About", about_path, class: "text-slate-400 hover:text-indigo-300 transition-colors" %></span>
+            <span>Sayan Sinha &copy; 2026</span>
           </div>
         </footer>
       </div>

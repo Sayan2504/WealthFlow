@@ -84,6 +84,14 @@ module AiSearch
         url: "/users/edit",
         category: "Security",
         badge: "Account"
+      },
+      {
+        title: "About WealthFlow & Author",
+        subtitle: "Why WealthFlow exists, how it works & about Sayan Sinha",
+        keywords: "about author creator sayan sinha bio contact linkedin github twitter x",
+        url: "/about",
+        category: "Info",
+        badge: "Author"
       }
     ].freeze
 

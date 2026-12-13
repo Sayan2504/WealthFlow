@@ -17,6 +17,7 @@ Rails.application.routes.draw do
   get "home_loan" => "pages#home_loan"
   get "banking" => "pages#banking"
   get "tax_calculator" => "pages#tax_calculator"
+  get "about" => "pages#about"
 
   # Session / Security PIN lock (bcrypt)
   post "session/pin", to: "sessions#set_pin"
