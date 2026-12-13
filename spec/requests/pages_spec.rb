@@ -77,4 +77,16 @@ RSpec.describe "Pages", type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("Income Tax &amp; ITR Planner")
   end
+
+  it "serves PWA manifest and service worker for mobile installation" do
+    get "/manifest.json"
+    expect(response).to have_http_status(:ok)
+    manifest = JSON.parse(response.body)
+    expect(manifest["short_name"]).to eq("WealthFlow")
+    expect(manifest["display"]).to eq("standalone")
+
+    get "/service-worker"
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("self.addEventListener")
+  end
 end

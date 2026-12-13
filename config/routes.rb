@@ -4,6 +4,10 @@ Rails.application.routes.draw do
   # Health check endpoint for uptime monitoring
   get "up" => "rails/health#show", as: :rails_health_check
 
+  # PWA manifest & service worker for mobile app installation
+  get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
+  get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker, defaults: { format: :js }
+
   # HTML Pages
   root "pages#dashboard"
   get "mutual_funds" => "pages#mutual_funds"

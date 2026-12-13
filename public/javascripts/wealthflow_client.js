@@ -2224,4 +2224,12 @@
       showToast(err.message, "error");
     }
   };
+  // ---------------------------------------------------------------------------
+  // 8. PWA Service Worker Registration (Mobile Installability)
+  // ---------------------------------------------------------------------------
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/service-worker").catch(() => {});
+    });
+  }
 })();
