@@ -134,18 +134,18 @@
         data-theme-modes-value="<%= json_escape(theme_modes.to_json) %>"
       >
         <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-xl">
-          <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <a href="<%= new_user_session_path %>" class="flex items-center gap-2.5">
+          <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+            <a href="<%= new_user_session_path %>" aria-label="WealthFlow" class="flex items-center gap-2.5 shrink-0">
               <div class="wf-brand-icon w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
                 <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
                 </svg>
               </div>
-              <span class="font-bold text-lg tracking-tight text-white">WealthFlow</span>
+              <span class="hidden sm:inline font-bold text-lg tracking-tight text-white">WealthFlow</span>
             </a>
 
-            <div class="flex items-center gap-3">
-              <div class="wf-glide-group hidden sm:flex items-center gap-1 p-1 rounded-xl bg-slate-900/90 border border-slate-800" data-glide-variant="accent" role="group" aria-label="Theme Switcher">
+            <div class="flex items-center gap-2 sm:gap-3">
+              <div class="wf-glide-group hidden md:flex items-center gap-1 p-1 rounded-xl bg-slate-900/90 border border-slate-800" data-glide-variant="accent" role="group" aria-label="Theme Switcher">
                 <% Core::ThemeRegistry.all.each do |theme_key, cfg| %>
                   <button
                     type="button"
@@ -158,10 +158,10 @@
                 <% end %>
               </div>
 
-              <div class="flex items-center gap-2">
-                <%= link_to "About", about_path, class: "px-3.5 py-1.5 rounded-xl text-xs font-medium #{request.path == about_path ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/40' : 'text-slate-300 hover:text-white hover:bg-slate-800'} transition-colors" %>
-                <%= link_to "Sign In", new_user_session_path, class: "px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 transition-colors" %>
-                <%= link_to "Create Account", new_user_registration_path, class: "wf-cta-solid px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors" %>
+              <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <%= link_to "About", about_path, class: "whitespace-nowrap shrink-0 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-medium #{request.path == about_path ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/40' : 'text-slate-300 hover:text-white hover:bg-slate-800'} transition-colors" %>
+                <%= link_to "Sign In", new_user_session_path, class: "whitespace-nowrap shrink-0 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200 hover:bg-slate-800 transition-colors" %>
+                <%= link_to "Create Account", new_user_registration_path, class: "wf-cta-solid whitespace-nowrap shrink-0 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors" %>
               </div>
             </div>
           </div>
