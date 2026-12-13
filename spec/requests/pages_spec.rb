@@ -89,4 +89,25 @@ RSpec.describe "Pages", type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("self.addEventListener")
   end
+
+  it "keeps the user signed in via remember_user_token when remember_me is checked" do
+    sign_out @user
+
+    post user_session_path, params: {
+      user: {
+        email: @user.email,
+        password: "WealthFlow@2026",
+        remember_me: "1"
+      }
+    }
+
+    expect(response).to have_http_status(:see_other)
+    expect(cookies["remember_user_token"]).to be_present
+    expect(@user.reload.remember_created_at).to be_present
+
+    cookies.delete("_wealthflow_session")
+    get "/"
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("Consolidated Net Worth")
+  end
 end

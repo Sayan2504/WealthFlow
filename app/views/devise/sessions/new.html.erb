@@ -15,7 +15,7 @@
         </div>
       </div>
 
-      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-4" }) do |f| %>
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-4", data: { turbo: false } }) do |f| %>
         <div>
           <%= f.label :email, class: "block text-xs font-medium text-slate-300 mb-1" %>
           <%= f.email_field :email, autofocus: true, autocomplete: "email", required: true, placeholder: "sayan@wealthflow.in",
