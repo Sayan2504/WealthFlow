@@ -19,7 +19,7 @@ Rails.application.configure do
   config.active_support.report_deprecations = false
 
   config.cache_store = :memory_store
-  config.action_mailer.default_url_options = { host: ENV.fetch("APP_HOST", "localhost") }
+  config.action_mailer.default_url_options = { host: ENV.fetch("APP_HOST") { ENV.fetch("VERCEL_URL", "localhost") } }
   if ENV["SMTP_ADDRESS"].present?
     config.action_mailer.delivery_method = :smtp
     config.action_mailer.smtp_settings = {

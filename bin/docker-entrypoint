@@ -1,0 +1,11 @@
+#!/bin/bash -e
+
+# Prepare database schema on container boot before launching Puma
+if [ "$1" = "./bin/rails" ] || [ "$1" = "sh" ]; then
+  ./bin/rails db:prepare
+  if [ "$SEED_ON_BOOT" = "true" ]; then
+    ./bin/rails db:seed
+  fi
+fi
+
+exec "${@}"

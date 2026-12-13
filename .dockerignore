@@ -1,0 +1,8 @@
+.git
+.gitignore
+log/*
+tmp/*
+storage/*.sqlite3*
+!storage/.keep
+!storage/preview_data.json
+node_modules

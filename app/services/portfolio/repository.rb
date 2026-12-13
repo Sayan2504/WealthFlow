@@ -73,7 +73,13 @@ module Portfolio
         if db_backing_active?
           target = active_user(user)
           Portfolio::ActiveRecordBridge.import_from_hash!(stringified, user: target)
-          atomic_write_unlocked(stringified) if target.primary_demo_user?
+          if target.primary_demo_user?
+            begin
+              atomic_write_unlocked(stringified)
+            rescue SystemCallError
+              nil
+            end
+          end
         else
           atomic_write_unlocked(stringified)
         end
